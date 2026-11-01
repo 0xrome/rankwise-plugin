@@ -1,6 +1,6 @@
 # Rankwise plugin
 
-Rankwise measures how often AI search engines cite your brand. This plugin brings that data into your coding agent. It connects the Rankwise MCP server and adds two skills.
+Rankwise measures how often AI search engines cite your brand. This plugin brings that data into your coding agent: Claude Code, Codex or Grok Build. It connects the Rankwise MCP server and adds two skills.
 
 ## Install
 
@@ -10,6 +10,8 @@ In Claude Code, run:
 /plugin marketplace add 0xrome/rankwise-plugin
 /plugin install rankwise@rankwise
 ```
+
+In Grok Build, open `/plugin`, search for **Rankwise**, and install.
 
 The first time a Rankwise tool runs, you sign in to Rankwise in your browser. You need a Rankwise account. If you do not have one, ask for a free AI visibility score and follow the link it gives you.
 
@@ -32,7 +34,7 @@ The plugin reads from one Rankwise workspace. It does not edit your website. It 
 
 - `.claude-plugin/marketplace.json` lists the plugin for Claude Code.
 - `.agents/plugins/marketplace.json` lists the plugin for Codex.
-- `plugins/rankwise/` holds the plugin: both manifests, `.mcp.json`, the skills and the icon.
+- `plugins/rankwise/` holds the plugin: the Claude, Codex and Grok manifests, `.mcp.json`, the skills, the icon and the logo.
 - `scripts/build-codex-zip.sh` builds `dist/rankwise-codex-plugin.zip` for the OpenAI plugin directory.
 
 ## Privacy and support
