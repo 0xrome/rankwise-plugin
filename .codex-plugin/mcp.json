@@ -1,7 +1,6 @@
 {
   "mcpServers": {
     "rankwise": {
-      "type": "http",
       "url": "https://tryrankwise.com/api/mcp"
     }
   }

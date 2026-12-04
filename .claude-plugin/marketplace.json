@@ -1,16 +1,19 @@
 {
   "name": "rankwise",
-  "description": "The Rankwise plugin: AI search visibility, citations and content briefs.",
   "owner": {
     "name": "Rankwise",
     "url": "https://tryrankwise.com"
   },
+  "metadata": {
+    "description": "The Rankwise plugin for Claude Code."
+  },
   "plugins": [
     {
       "name": "rankwise",
-      "source": "./plugins/rankwise",
-      "description": "See how often AI search engines cite your brand, and fix the gaps.",
-      "category": "marketing"
+      "source": "./",
+      "description": "Rankwise in your AI assistant. Check whether ChatGPT, Perplexity, Claude and Google AI cite your site, read your Search Console data, research keywords, plan and write articles, publish them to your CMS, and refresh pages that lose traffic. The free checks work without an account. Sign in with Rankwise for your own workspace.",
+      "category": "marketing",
+      "homepage": "https://tryrankwise.com"
     }
   ]
 }

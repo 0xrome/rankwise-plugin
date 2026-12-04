@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rankwise": {
+      "url": "https://tryrankwise.com/api/mcp",
+      "headers": {
+        "X-MCP-Source": "cursor-plugin"
+      }
+    }
+  }
+}

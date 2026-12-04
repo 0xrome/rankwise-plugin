@@ -1,45 +1,79 @@
 # Rankwise plugin
 
-Rankwise measures how often AI search engines cite your brand. This plugin brings that data into your coding agent. It connects the Rankwise MCP server and adds two skills.
+Rankwise in your AI assistant. Check whether ChatGPT, Perplexity, Claude and Google AI cite your site. Read your Search Console data, research keywords, plan and write articles, publish them to your CMS, and refresh pages that lose traffic.
+
+This repo is one plugin for Claude Code, Cursor, Grok, Gemini CLI and Codex. Every manifest points at the same hosted server:
+
+```
+https://tryrankwise.com/api/mcp
+```
+
+Transport: Streamable HTTP. Sign-in: OAuth 2.1 with dynamic client registration and PKCE. You approve access in your browser, so you never paste an API key into a chat.
 
 ## Install
 
-In Claude Code, run:
+| Assistant | How |
+| --- | --- |
+| Claude Code | `/plugin marketplace add 0xrome/rankwise-plugin`, then `/plugin install rankwise@rankwise` |
+| Claude (web and desktop) | Settings, Connectors, Add custom connector. Paste the server URL above, then Connect. |
+| ChatGPT | Settings, Apps and Connectors, Create. Paste the server URL above and pick OAuth. |
+| Gemini CLI | `gemini extensions install https://github.com/0xrome/rankwise-plugin` |
+| Cursor | Add `{"mcpServers": {"rankwise": {"url": "https://tryrankwise.com/api/mcp"}}}` to `~/.cursor/mcp.json`, then click Connect in the MCP settings. |
+| Grok | Install Rankwise from the Grok plugin marketplace. |
+| Any agent, skills only | `npx skills add 0xrome/rankwise-plugin` |
+| Other clients | The server URL above. A client that cannot do OAuth can send `Authorization: Bearer rw_live_...` with a key from Rankwise settings. |
 
-```
-/plugin marketplace add 0xrome/rankwise-plugin
-/plugin install rankwise@rankwise
-```
+The first call that reads your workspace starts the sign-in. Free checks work at once, with no account.
 
-The first time a Rankwise tool runs, you sign in to Rankwise in your browser. You need a Rankwise account. If you do not have one, ask for a free AI visibility score and follow the link it gives you.
+## What it can do
 
-## What it does
+Without an account, the server checks whether AI crawlers can read a site, scores a domain's AI visibility, scores one page for citation readiness and searches the Rankwise guides. None of these changes anything.
 
-The plugin connects the Rankwise MCP server at `https://tryrankwise.com/api/mcp`. It adds two skills.
+After sign-in, the server lists the tools your plan and your role allow:
 
-- `audit-to-briefs` reads your scorecard, the questions where AI engines do not cite you, and your content opportunities. It proposes briefs for the biggest gaps. It writes draft briefs only when you agree. It approves a brief, which spends credits, only when you name it.
-- `read-share-of-voice` reads your AI share of voice and its history, the competitor leaderboard, citations per engine, and the citations you won or lost in the last 30 days.
+- **Search Console:** clicks and impressions over time, the queries each page shows for, URL index status, and pages that compete for the same query.
+- **Keywords and planning:** keyword ideas from a seed, volume and difficulty for your own list, competitor keyword gaps, and the Content Planner.
+- **Articles:** write an article for a keyword, wait for it, edit it, publish it to your CMS, or update the live post.
+- **Improvements:** published pages that lose traffic, queued for a refresh after you agree.
+- **AI visibility:** tracked questions, the scorecard, citations per engine and share of voice against competitors.
+- **Site settings:** the business profile, writing settings and the business knowledge Rankwise writes from.
 
-The plugin reads from one Rankwise workspace. It does not edit your website. It does not publish an article unless you ask.
+The server also offers workflow prompts (`get_started`, `plan_content`, `write_and_publish`, `win_ai_citations`, `improve_declining_articles`, `audit_site`) and a `rankwise://connection` resource that names the workspace, the role and the toolsets of the connection.
 
-## Example prompts
+## What it never does without asking
 
-- "What is my AI share of voice, and how do I compare with competitors?"
-- "Why don't AI engines cite my brand? Turn my audit into content briefs."
-- "Which AI citations did we win or lose in the last 30 days?"
+The skills tell the assistant to ask before any tool that changes your workspace or spends credits. Tools that spend take an `idempotency_key`, so a retry never spends twice. Nothing publishes unless you ask for that article. The server never deletes a workspace, changes billing, creates API keys or connects a new integration: you do those in the Rankwise app.
 
-## Layout
+## Skills
 
-- `.claude-plugin/marketplace.json` lists the plugin for Claude Code.
-- `.agents/plugins/marketplace.json` lists the plugin for Codex.
-- `plugins/rankwise/` holds the plugin: both manifests, `.mcp.json`, the skills and the icon.
-- `scripts/build-codex-zip.sh` builds `dist/rankwise-codex-plugin.zip` for the OpenAI plugin directory.
+| Skill | What it does |
+| --- | --- |
+| `ai-visibility-audit` | Free crawler and readiness checks, then the measured scorecard and citations when you are signed in. |
+| `content-plan` | Turns Search Console data, uncited questions and opportunities into the next articles. Adds them to the planner only after you agree. |
+| `share-of-voice` | Explains your AI share of voice, the competitor leaderboard and the citations won and lost. |
 
-## Privacy and support
+## Plans
 
-- Privacy policy: https://tryrankwise.com/privacy
-- Contact and support: https://tryrankwise.com/contact
+A Rankwise workspace starts with a 3-day trial that takes a card. Every plan has a 14-day money-back guarantee. See https://tryrankwise.com/pricing?ref=plugin.
 
-## License
+## Support
 
-MIT. See `LICENSE`.
+- Docs: https://tryrankwise.com/api-docs?ref=plugin#mcp
+- Contact: https://tryrankwise.com/contact
+- Privacy: https://tryrankwise.com/privacy
+- Terms: https://tryrankwise.com/terms
+
+## Files
+
+| File | Read by |
+| --- | --- |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code |
+| `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`, `mcp.json` | Cursor |
+| `.grok-plugin/plugin.json` | Grok |
+| `gemini-extension.json`, `GEMINI.md` | Gemini CLI |
+| `.codex-plugin/plugin.json`, `.codex-plugin/mcp.json` | Codex and the OpenAI plugin directory |
+| `skills/` | Every agent above, and `npx skills add` |
+
+The ZIP for the OpenAI plugin portal is built from this repo by `npm run openai:package` in the Rankwise app.
+
+MIT licence.
