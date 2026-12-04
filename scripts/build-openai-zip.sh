@@ -8,7 +8,9 @@ out="${1:?usage: build-openai-zip.sh <out.zip>}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 stage="$(mktemp -d)"
 trap 'rm -r "$stage"' EXIT
-cp -R "$root/.mcp.json" "$root/skills" "$stage/"
+# The ZIP takes the OpenAI MCP config (no headers): the portal refuses the root one.
+cp "$root/.codex-plugin/mcp.json" "$stage/.mcp.json"
+cp -R "$root/skills" "$stage/"
 mkdir "$stage/.codex-plugin"
 cp "$root/.codex-plugin/plugin.json" "$stage/.codex-plugin/"
 mkdir "$stage/assets"
