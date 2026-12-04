@@ -8,6 +8,8 @@ argument-hint: "[domain]"
 
 This skill explains a domain's AI share of voice from one Rankwise workspace. It uses the Rankwise MCP server from this plugin and needs a signed-in workspace. It only reads, unless the user asks for a fresh snapshot.
 
+If the Rankwise tools (such as `get_workspace` or `check_ai_crawler_access`) are not available, the Rankwise MCP server is not connected. Tell the user to add `https://tryrankwise.com/api/mcp` as a remote MCP server and sign in with Rankwise, then stop.
+
 ## Ground rules
 
 - Use only measured numbers from the tools. Never estimate a share for a competitor or an engine that Rankwise did not measure.

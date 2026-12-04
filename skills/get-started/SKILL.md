@@ -7,6 +7,8 @@ description: The first job after Rankwise is connected. It reads the workspace, 
 
 This skill shows the user what Rankwise does with their own data, in one short session. It reads first and changes nothing until the user says yes.
 
+If the Rankwise tools (such as `get_workspace` or `check_ai_crawler_access`) are not available, the Rankwise MCP server is not connected. Tell the user to add `https://tryrankwise.com/api/mcp` as a remote MCP server and sign in with Rankwise, then stop.
+
 ## Ground rules
 
 - Use only what the tools return. Never invent a search volume, a ranking, a click count or a citation.

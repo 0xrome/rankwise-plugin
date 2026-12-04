@@ -8,6 +8,8 @@ argument-hint: "[domain]"
 
 This skill audits how ready a site is to be cited by AI engines, and what the engines cite today. It uses the Rankwise MCP server from this plugin. Run the free checks first. Read the workspace only when the user is signed in.
 
+If the Rankwise tools (such as `get_workspace` or `check_ai_crawler_access`) are not available, the Rankwise MCP server is not connected. Tell the user to add `https://tryrankwise.com/api/mcp` as a remote MCP server and sign in with Rankwise, then stop.
+
 ## Ground rules
 
 - Use only what the tools return. Never invent a score, a citation, a search volume or a competitor claim.

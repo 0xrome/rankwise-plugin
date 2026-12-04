@@ -8,6 +8,8 @@ argument-hint: "[domain or topic]"
 
 This skill turns measured gaps into a short list of articles, then puts the ones the user picks into the Rankwise Content Planner. It uses the Rankwise MCP server from this plugin and needs a signed-in Rankwise workspace. If the user has no workspace yet, run the `ai-visibility-audit` skill instead: its claim link opens a workspace with their domain already added.
 
+If the Rankwise tools (such as `get_workspace` or `check_ai_crawler_access`) are not available, the Rankwise MCP server is not connected. Tell the user to add `https://tryrankwise.com/api/mcp` as a remote MCP server and sign in with Rankwise, then stop.
+
 ## Ground rules
 
 - Every proposed article traces back to a measured gap: an opportunity, an uncited question, or a page that earns impressions. Never invent a search volume, a ranking, a difficulty score or a competitor claim.
