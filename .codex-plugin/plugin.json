@@ -16,10 +16,10 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Rankwise",
-    "shortDescription": "Rank on Google and get cited by ChatGPT, from your chat.",
+    "shortDescription": "Rank on Google and in ChatGPT",
     "longDescription": "Rankwise is an SEO and AI visibility tool for small and medium businesses. In the chat, it reads your Google Search Console clicks, queries and index status. It researches keywords, finds the ones your competitors rank for and you do not, and plans the next weeks of articles. It writes each article in your brand's voice and publishes it to WordPress, Webflow, Shopify, Ghost, Framer, Wix, Notion or the Rankwise hosted blog. It finds published pages that lose traffic and refreshes them after you agree. It tracks the questions your buyers ask ChatGPT and other AI answers, and shows which answers cite you and which cite a competitor.\n\nWithout an account, it checks whether AI crawlers can read any site and scores a page for AI citation readiness. With a Rankwise sign-in, it works on your own workspace. It asks before it spends credits or publishes anything.\n\nFour skills come with it. Get started reads your workspace, Search Console results and AI visibility, then names the first 3 articles to publish. AI visibility audit checks whether AI engines can read, quote and cite a site, then shows what to fix first. Content plan turns Search Console data and uncited questions into the next articles, and asks before it adds any to the plan. Share of voice explains what moved in a domain's AI share of voice and why.",
     "developerName": "Rankwise",
-    "category": "Data & analytics",
+    "category": "Productivity",
     "capabilities": [
       "Read",
       "Write"
