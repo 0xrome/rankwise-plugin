@@ -46,31 +46,31 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Check AI crawler access for a public site.",
+              "description": "Check AI crawler access for a public site. Prompt: \"Can AI crawlers read stripe.com?\"",
               "prompt": "Can AI crawlers read stripe.com?",
               "tools_triggered": "check_ai_crawler_access",
               "expected_behavior": "A list of AI crawlers (GPTBot and others), each marked allowed or blocked by stripe.com's robots.txt."
             },
             {
-              "description": "Score one page for AI citation readiness.",
+              "description": "Score one page for AI citation readiness. Prompt: \"Score https://www.notion.so for AI citation readiness.\"",
               "prompt": "Score https://www.notion.so for AI citation readiness.",
               "tools_triggered": "check_citation_readiness",
               "expected_behavior": "A score with the checks the page passed and failed (structure, definitions, sources), plus the fixes to make."
             },
             {
-              "description": "Search the Rankwise guides.",
+              "description": "Search the Rankwise guides. Prompt: \"Find Rankwise's guide on how to get cited in AI search answers.\"",
               "prompt": "Find Rankwise's guide on how to get cited in AI search answers.",
               "tools_triggered": "search_rankwise_content",
               "expected_behavior": "Matching Rankwise guides with their titles and tryrankwise.com links."
             },
             {
-              "description": "Read the signed-in workspace: domains and scorecard.",
+              "description": "Read the signed-in workspace: domains and scorecard. Prompt: \"Which domains am I tracking in Rankwise, and what is my AI visibility score?\"",
               "prompt": "Which domains am I tracking in Rankwise, and what is my AI visibility score?",
               "tools_triggered": "get_workspace, list_domains, get_scorecard",
               "expected_behavior": "The workspace name, its tracked domains and the latest scorecard. Nothing in the workspace changes."
             },
             {
-              "description": "List content opportunities without changing anything.",
+              "description": "List content opportunities without changing anything. Prompt: \"What content opportunities does Rankwise have for me?\"",
               "prompt": "What content opportunities does Rankwise have for me?",
               "tools_triggered": "list_opportunities",
               "expected_behavior": "A list of open opportunities, each with the question and why it matters. Nothing in the workspace changes."
@@ -78,15 +78,15 @@
           ],
           "negative": [
             {
-              "description": "Do not trigger for weather questions.",
+              "description": "Do not trigger for weather questions. Prompt: \"What is the weather in Lisbon tomorrow?\"",
               "prompt": "What is the weather in Lisbon tomorrow?"
             },
             {
-              "description": "Do not trigger for creative writing.",
+              "description": "Do not trigger for creative writing. Prompt: \"Write me a poem about the ocean.\"",
               "prompt": "Write me a poem about the ocean."
             },
             {
-              "description": "Do not trigger for currency conversion.",
+              "description": "Do not trigger for currency conversion. Prompt: \"Convert 100 US dollars to euros.\"",
               "prompt": "Convert 100 US dollars to euros."
             }
           ]
