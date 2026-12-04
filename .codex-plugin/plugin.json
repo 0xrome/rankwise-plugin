@@ -1,7 +1,7 @@
 {
   "name": "rankwise",
   "version": "1.1.0",
-  "description": "Rankwise measures how often AI search engines cite a brand and helps a team get cited more. This plugin connects the Rankwise MCP server and adds three skills: an AI visibility audit, a content plan, and a share of voice readout.",
+  "description": "Rankwise plans keywords, writes articles and publishes them to your CMS. It reads your Search Console data and shows which ChatGPT and other AI answers cite you.",
   "author": {
     "name": "Rankwise",
     "url": "https://tryrankwise.com"
@@ -16,10 +16,10 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Rankwise",
-    "shortDescription": "Get cited by AI search engines",
-    "longDescription": "Rankwise measures how often AI search engines cite a brand, and helps the team get cited more. It tracks the questions buyers ask, records which answers cite the brand and which cite competitors, and turns each gap into a content brief.\n\nWithout an account, four tools check whether AI crawlers can read a site, score a domain's AI visibility, score one page for citation readiness, and search the Rankwise guides on AI search optimization. None of them changes anything.\n\nWith a sign-in, a member works on their own Rankwise workspace: domains and tracked questions, the scorecard, citations, share of voice, content opportunities, briefs and articles. With the member's consent, it also adds domains and questions, creates and approves briefs, generates articles, and publishes an article to the connected CMS. Tools that change the workspace or start an AI draft say so in their annotations, so ChatGPT asks before it calls them. Publishing is always one explicit call per article.\n\nThree skills come with it. AI visibility audit runs the free crawler and readiness checks, then reads the measured scorecard and citations when the member is signed in. Content plan turns uncited questions and ranked opportunities into the next articles, and asks before it adds any to the planner or drafts a brief. Share of voice explains what moved in the domain's AI share of voice and why.\n\nLimitations: the plugin works on one Rankwise workspace per connection. It sends no messages. It does not delete a workspace, change billing, create API keys, or connect new integrations.",
+    "shortDescription": "Rank on Google and get cited by ChatGPT, from your chat.",
+    "longDescription": "Rankwise is an SEO and AI visibility tool for small and medium businesses. In the chat, it reads your Google Search Console clicks, queries and index status. It researches keywords, finds the ones your competitors rank for and you do not, and plans the next weeks of articles. It writes each article in your brand's voice and publishes it to WordPress, Webflow, Shopify, Ghost, Framer, Wix, Notion or the Rankwise hosted blog. It finds published pages that lose traffic and refreshes them after you agree. It tracks the questions your buyers ask ChatGPT and other AI answers, and shows which answers cite you and which cite a competitor.\n\nWithout an account, it checks whether AI crawlers can read any site and scores a page for AI citation readiness. With a Rankwise sign-in, it works on your own workspace. It asks before it spends credits or publishes anything.\n\nFour skills come with it. Get started reads your workspace, Search Console results and AI visibility, then names the first 3 articles to publish. AI visibility audit checks whether AI engines can read, quote and cite a site, then shows what to fix first. Content plan turns Search Console data and uncited questions into the next articles, and asks before it adds any to the plan. Share of voice explains what moved in a domain's AI share of voice and why.",
     "developerName": "Rankwise",
-    "category": "Productivity",
+    "category": "Data & analytics",
     "capabilities": [
       "Read",
       "Write"
@@ -93,7 +93,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release: the Rankwise connector plus three skills: AI visibility audit, content plan and share of voice. Check AI crawler access, AI visibility and page citation readiness without an account, or sign in to work on your Rankwise workspace."
+        "release_notes": "First release: the Rankwise connector plus four skills: get started, AI visibility audit, content plan and share of voice. Check AI crawler access and page citation readiness without an account, or sign in to plan, write and publish articles from your Rankwise workspace."
       }
     }
   }
