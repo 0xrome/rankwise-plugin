@@ -56,6 +56,17 @@ The skills tell the assistant to ask before any tool that changes your workspace
 
 A Rankwise workspace starts with a 3-day trial that takes a card. Every plan has a 14-day money-back guarantee. See https://tryrankwise.com/pricing?ref=plugin.
 
+## Network and credentials
+
+The plugin connects only to `https://tryrankwise.com`.
+
+- `https://tryrankwise.com/api/mcp`: the hosted MCP server.
+- `https://tryrankwise.com/.well-known/oauth-authorization-server` and `https://tryrankwise.com/.well-known/oauth-protected-resource/api/mcp`: OAuth discovery metadata.
+- `https://tryrankwise.com/oauth/authorize` and `https://tryrankwise.com/api/oauth/*`: OAuth 2.1 authorization code with PKCE (S256) and dynamic client registration. Your agent handles this flow.
+- `https://tryrankwise.com/.well-known/mcp/server-card.json`: the MCP server card.
+
+Credentials: a Rankwise account. The plugin stores no API key. It runs no local code, has no hooks, and asks for no file system or shell access. Each tool acts only on data the signed-in person can already see in Rankwise.
+
 ## Support
 
 - Docs: https://tryrankwise.com/api-docs?ref=plugin#mcp
