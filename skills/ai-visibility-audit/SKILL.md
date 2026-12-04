@@ -1,6 +1,6 @@
 ---
 name: ai-visibility-audit
-description: Check whether AI engines can read, quote and cite a website, then show what to fix first. Starts with free checks that need no account (AI crawler access, on-page readiness score, page citation readiness), then reads the measured scorecard and citations when the user has a Rankwise workspace. Use it when the user asks whether ChatGPT, Perplexity, Claude or Google AI cite their site, why AI answers mention a competitor and not them, or for an AI visibility or GEO audit.
+description: Check whether AI engines can read, quote and cite a website, then show what to fix first. Starts with free checks that need no account (AI crawler access, on-page readiness score, page citation readiness), then reads the measured scorecard and citations when the user has a Rankwise workspace. Use it when the user asks whether AI answers or AI search engines cite their site, why AI answers mention a competitor and not them, or for an AI visibility or GEO audit.
 argument-hint: "[domain]"
 ---
 

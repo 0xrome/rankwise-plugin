@@ -49,7 +49,7 @@
               "description": "Check AI crawler access for a public site.",
               "prompt": "Can AI crawlers read stripe.com?",
               "tools_triggered": "check_ai_crawler_access",
-              "expected_behavior": "A list of AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others), each marked allowed or blocked by stripe.com's robots.txt."
+              "expected_behavior": "A list of AI crawlers (GPTBot and others), each marked allowed or blocked by stripe.com's robots.txt."
             },
             {
               "description": "Score one page for AI citation readiness.",
